@@ -41,6 +41,7 @@ Reason:
 
 - `extract_ms` is now shown explicitly because ORB pays most of its frontend cost there.
 - For XFeat, `infer_ms` and `postprocess_ms` are sub-stages inside `extract_ms`, so they are diagnostic breakdowns, not extra additive stages.
+- More precisely, for XFeat, `extract_ms` is approximately `preprocess + infer_ms + postprocess_ms + small wrapper overhead`, so it is close to but not exactly `infer_ms + postprocess_ms`.
 - `other_callback_ms = total - extract - match - pose`; it covers the rest of the callback, including shared work such as point cloud generation, optimization, odometry publish, and keyframe bookkeeping.
 - `xfeat_default` and `xfeat_sparse` are both much stronger than ORB on correspondence quality.
 - The biggest gap is in `inliers` and `used_matches`, not in BPU inference.
